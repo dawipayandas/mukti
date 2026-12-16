@@ -14,36 +14,10 @@ const CyberpunkCard: React.FC<CyberpunkCardProps> = ({ title, time, description,
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="relative"
+      className="relative grid grid-cols-[48px_1fr] gap-5 py-4 md:grid-cols-[60px_1fr]"
     >
-      <div className="absolute left-0 w-1 h-full">
-        <div className="absolute top-0 left-0 w-6 h-6 bg-blue-500 rounded-full transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
-          <div className="w-4 h-4 bg-blue-200 rounded-full" />
-        </div>
-        {index < totalItems - 1 && (
-          <motion.div
-            className="absolute top-6 left-0 w-1 bg-blue-500"
-            initial={{ height: 0 }}
-            animate={{ height: "calc(100% - 1.5rem)" }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-          />
-        )}
-      </div>
-      <div className="absolute top-3 left-6 w-6 h-1 bg-blue-500" />
-      <motion.div
-        whileHover={{ scale: 1.02 }}
-        className="bg-gradient-to-br from-black to-blue-900 p-6 rounded-lg border border-blue-500/30 shadow-lg backdrop-blur-sm ml-12"
-      >
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
-          <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-200 mb-2 md:mb-0">
-            {title}
-          </h3>
-          <p className="text-blue-400 text-sm font-medium px-3 py-1 bg-blue-900/50 rounded-full">
-            {time}
-          </p>
-        </div>
-        <p className="text-blue-100/80 text-sm">{description}</p>
-      </motion.div>
+      <div className="relative flex justify-center"><span className="z-10 grid h-9 w-9 place-items-center rounded-full border border-violet-500/50 bg-[#09070d] text-[9px] text-violet-300">{String(index+1).padStart(2,"0")}</span>{index<totalItems-1&&<span className="absolute top-9 bottom-[-2rem] w-px bg-gradient-to-b from-violet-500/60 to-white/5"/>}</div>
+      <div><p className="mb-3 text-[9px] tracking-[.35em] text-violet-400">{time}</p><h3 className="text-xl font-semibold tracking-tight text-[#eeeaf2] md:text-2xl">{title}</h3><p className="mt-2 max-w-3xl text-sm leading-6 text-white/45">{description}</p></div>
     </motion.div>
   );
 };

@@ -15,29 +15,32 @@ import { SpeakerCards } from "@/components/speakers/speaker-cards";
 import Timeline from "@/components/timeline/TimeLine";
 import ComingSoon from "@/components/ComingSoon/ComingSoon";
 import Showdown from '@/components/showdown/Showdown'
-import Header from '@/components/header/Header'
+import PosterAtmosphere from '@/components/ui/PosterAtmosphere'
+import MerchShowcase from "@/components/merch/MerchShowcase";
+import { getCountdownParts } from "@/components/countdown/countdownUtils";
 
+export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
-    <div className="overflow-x-hidden">
-      <Header />
+    <div className="overflow-x-clip">
+      <PosterAtmosphere />
       <NavbarFloat />
       <Hero />
-      <Counter />
+      <Counter initialCountdown={getCountdownParts()} />
       <Showdown />
-      <div className="flex relative justify-center text-3xl lg:text-5xl font-bold font-lalezar z-40 my-16">
-        Our Speakers
-      </div>
-      <SpeakerCards/>
-      <Timeline />
+      <main className="post-showdown relative z-20">
+        <SpeakerCards/>
+        <Timeline />
+        <MerchShowcase />
         {/* <ComingSoon/> */}
       {/* <div className="flex flex-col lg:flex-row justify-center gap-y-16 mb-16">
         <Card />
         <Card2 />
       </div> */}
-      <Sponsors />
-      <AboutUs />
+        <Sponsors />
+        <AboutUs />
+      </main>
     </div>
   );
 }

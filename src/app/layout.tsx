@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { Inter,Poppins } from "next/font/google";
 import "./globals.css";
-
-const inter = Poppins({ weight:"400",subsets: ["latin"] });
-
-
+import SmoothScroll from "@/components/ui/SmoothScroll";
+import "@fontsource/archivo-black/latin.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+import "@fontsource/syne/800.css";
 
 export const metadata: Metadata = {
   title: "MUKTI",
@@ -17,8 +23,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={inter.className} >{children}</body>
+    <html lang="en">
+      <body>
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
